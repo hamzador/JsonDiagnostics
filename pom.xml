@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.github.hamzador</groupId>
+    <artifactId>jsondiagnostics-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>JsonDiagnostics</name>
+    <description>Structured Jackson deserialization diagnostics for Java</description>
+    <url>https://github.com/hamzador/JsonDiagnostics</url>
+
+    <modules>
+        <module>jackson-diagnostics</module>
+        <module>jackson-diagnostics-spring-boot</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jackson.version>2.21.4</jackson.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
+    </properties>
+
+</project>
