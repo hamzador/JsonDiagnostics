@@ -83,9 +83,53 @@ The application keeps its existing mapper and Jackson settings. The library tran
 - **Expected Java type and location** are included when Jackson provides them. Line and column are one-based. The corresponding accessors return `null` when Jackson supplies no value.
 - **Messages** use library-owned templates. Diagnostics omit raw payload values, source excerpts, and Jackson's original message by default. Property names can come from input, so applications should decide whether to expose pointers outside their service.
 
-## Documentation and roadmap
+## Spring Boot MVC — structured HTTP 400 responses
+
+For a Spring Boot 3.5 application that already uses `spring-boot-starter-web`, install the snapshot from this repository and add:
+
+```xml
+<dependency>
+    <groupId>io.github.hamzador</groupId>
+    <artifactId>jackson-diagnostics-spring-boot</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+</dependency>
+```
+
+Enable the integration in `application.properties`:
+
+```properties
+jsondiagnostics.spring-mvc.enabled=true
+```
+
+For a controller that accepts `@RequestBody Order order`, where `Order` has a `Status` enum property, send an unsupported value:
+
+```bash
+curl -i http://localhost:8080/orders \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/problem+json' \
+  -d '{"status":"ACTVE"}'
+```
+
+The response is HTTP 400 with content type `application/problem+json`:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Invalid JSON request body",
+  "status": 400,
+  "detail": "The request body could not be read as JSON.",
+  "instance": "/orders",
+  "code": "INVALID_ENUM_VALUE",
+  "pointer": "/status"
+}
+```
+
+The pointer is included when Jackson supplies it and can contain input-derived property names. The response uses a fixed description and omits raw values, the original exception text, and Java type names. A missing body follows Spring MVC's default error handling. Mapper settings still control which inputs fail, including whether unknown properties are accepted.
+
+Controller-local exception handlers and higher-priority global advice take precedence. This includes Spring Boot's built-in advice when `spring.mvc.problemdetails.enabled=true` handles the same exception. To use JsonDiagnostics for these request-body errors, leave that Spring Boot setting at its default.
+
+## Documentation
 
 - [Troubleshoot common Jackson deserialization errors](docs/jackson-deserialization-errors.md)
-- A Spring Boot integration is planned after the core release. It would let applications opt into returning selected diagnostic fields via Spring's `ProblemDetail`.
 
 Have a Jackson error you would like the library to explain? [Open a GitHub issue](https://github.com/hamzador/JsonDiagnostics/issues/new) with a minimal Java model, a synthetic JSON example, and your Jackson version.
