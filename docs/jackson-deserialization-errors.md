@@ -1,6 +1,6 @@
 # Troubleshoot Jackson deserialization errors in Java
 
-Start with the exception class, then use the field path or line and column to find the offending input. This guide applies to Jackson 2.x and is usable before JsonDiagnostics is released.
+Start with the exception class, then use the field path or line and column to find the offending input. This guide applies to Jackson 2.x and can be used directly with Jackson.
 
 ## MismatchedInputException when Jackson expects a string
 
@@ -36,4 +36,4 @@ For mapping failures, inspect `JsonMappingException.getPath()`. Each reference c
 
 When converting a path to RFC 6901 JSON Pointer, replace `~` with `~0` and `/` with `~1` in each field name. For example, the field `a/b` at the root becomes `/a~1b`. Test against the path and exception type so your tests can survive changes to exception wording.
 
-[See the proposed JsonDiagnostics API and diagnostic format](../README.md).
+[See the JsonDiagnostics API and diagnostic format](../README.md).
